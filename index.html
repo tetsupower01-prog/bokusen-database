@@ -63,16 +63,18 @@
       }
       .topnav-inner {
         max-width: 1080px; margin: 0 auto; padding: 8px 12px;
-        display: flex; gap: 4px; align-items: center;
+        display: flex; gap: 2px; align-items: center;
         overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        scrollbar-width: thin; scrollbar-color: var(--line) transparent;
       }
-      .topnav-inner::-webkit-scrollbar { display: none; }
+      .topnav-inner::-webkit-scrollbar { height: 6px; }
+      .topnav-inner::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+      .topnav-inner::-webkit-scrollbar-track { background: transparent; }
       .topnav a {
         flex: 0 0 auto; white-space: nowrap;
         font-size: .85rem; font-weight: 700; line-height: 1.4;
         color: var(--ink-soft); text-decoration: none;
-        padding: 7px 13px; border-radius: 999px;
+        padding: 7px 10px; border-radius: 999px;
       }
       .topnav a:hover { background: var(--surface-2); color: var(--ink); }
       .topnav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
