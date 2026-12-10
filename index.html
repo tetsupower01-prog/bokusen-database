@@ -107,6 +107,15 @@
       }
       .update-meta .u-item .u-label { color: var(--red); font-weight: 900; white-space: nowrap; }
       .update-meta .u-item strong { color: var(--ink); font-weight: 900; }
+      .official-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 10px; }
+      .official-links .o-label { color: var(--red); font-weight: 900; font-size: .88rem; white-space: nowrap; }
+      .official-links a {
+        display: inline-flex; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; font-size: .88rem; font-weight: 700; color: var(--ink-soft);
+        box-shadow: var(--shadow); line-height: 1.5; text-decoration: none;
+      }
+      .official-links a:hover { color: var(--ink); border-color: var(--red); }
 
       /* ---------- section scaffolding ---------- */
       section { padding: 34px 0 6px; }
@@ -352,6 +361,15 @@
           検索窓に言葉が浮かばなくても大丈夫。まずは「知りたいこと」を選ぶところから始められます。
         </p>
         <p class="meta">対象範囲：<strong>ep.1〜ep.88（全88話）</strong>。収録は、言葉・助言<strong>510件</strong>、人物クロニクル<strong>243件</strong>、御大の記録<strong>42件</strong>、ゲスト<strong>12件</strong>、用語<strong>185語</strong>。出典は各話の公開文字起こし（LISTEN）で、<strong>「ep.○○」の表示はすべてリンク</strong>になっていて、押すと LISTEN のそのエピソードのページに飛びます。引用は短く、出典の話数を必ず付けています。</p>
+        <div class="official-links" aria-label="番組公式リンク">
+          <span class="o-label">番組公式リンク</span>
+          <a href="https://listen.style/p/bokusen" target="_blank" rel="noopener">LISTEN ↗</a>
+          <a href="https://open.spotify.com/show/5vXOMdLUviA9dGrWXy79cF" target="_blank" rel="noopener">Spotify ↗</a>
+          <a href="https://podcasts.apple.com/jp/podcast/ぼくらの戦略論/id1815754652" target="_blank" rel="noopener">Apple Podcasts ↗</a>
+          <a href="https://www.youtube.com/@boku-sen" target="_blank" rel="noopener">YouTube ↗</a>
+          <a href="https://x.com/bokurasen" target="_blank" rel="noopener">公式X ↗</a>
+        </div>
+        <p class="meta">このデータベースは、LISTENで公開されている文字起こしをもとに作成しています。新しい回が公開されるたび、毎週更新しています。</p>
       </header>
 
       <!-- ================= site map ================= -->
