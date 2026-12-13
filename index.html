@@ -228,22 +228,30 @@
       }
 
       /* ---------- chronicle ---------- */
+      .chron-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+      .chron-tools .chron-label { font-size: .85rem; font-weight: 900; color: var(--ink-soft); margin-right: 2px; }
       .chron-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+      .chron-grid.single { grid-template-columns: 1fr; }
       @media (max-width: 720px) { .chron-grid { grid-template-columns: 1fr; } }
       .person-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
-      .person-card h3 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 900; }
-      .person-card .role { color: var(--ink-faint); font-size: .85rem; margin: 0 0 16px; }
+      .person-card[hidden] { display: none; }
+      .person-card h3 { margin: 0 0 2px; font-size: 1.25rem; font-weight: 900; }
+      .person-card .role { color: var(--ink-faint); font-size: .85rem; margin: 0 0 4px; }
+      .person-card .shown-note { color: var(--ink-soft); font-size: .82rem; font-weight: 700; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2px solid var(--line); }
       .timeline { list-style: none; margin: 0; padding: 0; }
-      .timeline li { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); margin-left: 5px; }
+      .timeline li { position: relative; padding: 2px 0 16px 26px; border-left: 2px solid var(--line); margin-left: 5px; }
+      .timeline li + li { border-top: 1px dashed var(--line); padding-top: 14px; }
       .timeline li:last-child { padding-bottom: 2px; }
       .timeline li::before {
-        content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px;
+        content: ""; position: absolute; left: -7px; top: 10px; width: 12px; height: 12px;
         border-radius: 50%; background: var(--accent); border: 2px solid var(--surface);
       }
-      .timeline .when { font-size: .78rem; font-weight: 900; letter-spacing: .03em; }
-      .timeline .when .date { color: var(--ink-faint); font-weight: 700; margin-left: 6px; }
-      .timeline .what { font-weight: 700; margin: 1px 0; }
-      .timeline .note { color: var(--ink-soft); font-size: .88rem; margin: 0; }
+      .timeline li + li::before { top: 22px; }
+      .timeline .when { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .8rem; font-weight: 900; letter-spacing: .03em; }
+      .timeline .when .ep-link { background: var(--accent-soft); border-radius: 999px; padding: 1px 10px; }
+      .timeline .when .date { color: var(--ink-faint); font-weight: 700; }
+      .timeline .what { font-weight: 900; font-size: 1.02rem; line-height: 1.5; margin: 4px 0 2px; }
+      .timeline .note { color: var(--ink-soft); font-size: .92rem; line-height: 1.75; margin: 0; max-width: 62em; }
       .spotlight {
         margin-top: 14px; background: var(--rose-soft); border-radius: var(--radius); padding: 20px 22px;
       }
@@ -522,17 +530,25 @@
       <!-- ================= 4. chronicle ================= -->
       <section id="chronicle">
         <div class="sec-head"><span class="no">04</span><h2>人物クロニクル ― 人生と結婚観</h2></div>
-        <p class="sec-sub">番組の中で語られてきた、二人の人生の変化を話数の順に並べました。高宮慎一さんと長谷川リョーさんを対等に並べています。書いてあるのは「番組で語られたこと」だけ。話数のリンクから、その回の LISTEN ページへ飛べます。結婚観の言葉は、上の絞り込みの「結婚観」テーマやフリーワード「結婚」からも辿れます（高宮さんは ep.42・63・88、長谷川さんは ep.88 など）。</p>
-        <div class="chron-grid">
-          <article class="person-card">
+        <p class="sec-sub">番組の中で語られてきた、二人の人生の変化を話数の順に並べました。高宮慎一さんと長谷川リョーさんを対等に並べています。人物を選ぶと、その人の記録をすべて一度に表示します。書いてあるのは「番組で語られたこと」だけ。話数のリンクから、その回の LISTEN ページへ飛べます。結婚観の言葉は、上の絞り込みの「結婚観」テーマやフリーワード「結婚」からも辿れます（高宮さんは ep.42・63・88、長谷川さんは ep.88 など）。</p>
+        <div class="chron-tools" role="group" aria-label="表示する人物の切り替え">
+          <span class="chron-label">表示する人物</span>
+          <button type="button" class="chip" data-chron-view="both" aria-pressed="true">二人とも</button>
+          <button type="button" class="chip" data-chron-view="takamiya" aria-pressed="false">高宮慎一さんだけ</button>
+          <button type="button" class="chip" data-chron-view="hasegawa" aria-pressed="false">長谷川リョーさんだけ</button>
+        </div>
+        <div class="chron-grid" id="chron-grid">
+          <article class="person-card" id="card-takamiya">
             <h3>高宮慎一さん</h3>
-            <p class="role">ベンチャーキャピタリスト／番組ホスト（記録 <span id="count-takamiya"></span> 件）</p>
+            <p class="role">ベンチャーキャピタリスト／番組ホスト</p>
+            <p class="shown-note" id="shown-takamiya"></p>
             <ul class="timeline" id="tl-takamiya"></ul>
             <button type="button" class="btn-more" id="more-takamiya"></button>
           </article>
-          <article class="person-card">
+          <article class="person-card" id="card-hasegawa">
             <h3>長谷川リョーさん</h3>
-            <p class="role">編集者・事業家／番組ホスト（記録 <span id="count-hasegawa"></span> 件）</p>
+            <p class="role">編集者・事業家／番組ホスト</p>
+            <p class="shown-note" id="shown-hasegawa"></p>
             <ul class="timeline" id="tl-hasegawa"></ul>
             <button type="button" class="btn-more" id="more-hasegawa"></button>
           </article>
@@ -768,13 +784,13 @@
         }).join("");
         if (currentHits.length > shownCount) {
           moreBtn.hidden = false;
-          moreBtn.textContent = "さらに表示（残り " + (currentHits.length - shownCount) + " 件）";
+          moreBtn.textContent = "残り " + (currentHits.length - shownCount) + " 件をすべて表示する";
         } else {
           moreBtn.hidden = true;
         }
       }
       document.getElementById("more-results").addEventListener("click", function () {
-        shownCount += PAGE;
+        shownCount = currentHits.length;
         render();
       });
 
@@ -853,38 +869,62 @@
       showQuote();
 
       // ---------- chronicle ----------
-      function renderChronicle(personName, listId, btnId, countId) {
+      // 二人並べたときは各30件から始め、ボタン1回で残りをすべて出す。
+      // 人物を1人選んだときは、その人の記録を最初からすべて表示する。
+      var CHRON_INITIAL = 30;
+      function renderChronicle(personName, listId, btnId, shownId) {
         var items = DATA.chronicle.filter(function (c) { return c.person === personName; })
           .slice().sort(function (a, b) { return a.ep - b.ep; });
-        document.getElementById(countId).textContent = items.length;
-        var shown = 12;
+        var expanded = false;
+        var showAll = false;
         var list = document.getElementById(listId);
         var btn = document.getElementById(btnId);
+        var note = document.getElementById(shownId);
         function draw() {
+          var shown = (expanded || showAll) ? items.length : Math.min(CHRON_INITIAL, items.length);
           list.innerHTML = items.slice(0, shown).map(function (c) {
             return "<li>" +
-              '<span class="when">' + epLink(c.ep, c.url) + '<span class="date">' + fmtDate(c.date) + "</span></span>" +
+              '<span class="when">' + epLink(c.ep, c.url) + '<span class="date">' + fmtDate(c.date) + " 配信</span></span>" +
               '<p class="what">' + esc(c.item) + "</p>" +
               '<p class="note">' + esc(c.detail) + "</p>" +
               "</li>";
           }).join("");
-          if (items.length > shown) {
-            btn.hidden = false;
-            btn.textContent = "さらに表示（残り " + (items.length - shown) + " 件）";
-          } else {
+          note.textContent = "記録は全部で " + items.length + " 件。そのうち " + shown + " 件を表示しています。";
+          if (showAll || items.length <= CHRON_INITIAL) {
             btn.hidden = true;
+          } else {
+            btn.hidden = false;
+            btn.textContent = expanded
+              ? "最初の " + CHRON_INITIAL + " 件だけ表示する"
+              : "残り " + (items.length - shown) + " 件をすべて表示する";
           }
         }
-        btn.addEventListener("click", function () { shown += 12; draw(); });
+        btn.addEventListener("click", function () { expanded = !expanded; draw(); });
         draw();
+        return {
+          setShowAll: function (on) { showAll = on; if (!on) expanded = false; draw(); }
+        };
       }
-      renderChronicle("高宮慎一", "tl-takamiya", "more-takamiya", "count-takamiya");
-      renderChronicle("長谷川リョー", "tl-hasegawa", "more-hasegawa", "count-hasegawa");
+      var chronTakamiya = renderChronicle("高宮慎一", "tl-takamiya", "more-takamiya", "shown-takamiya");
+      var chronHasegawa = renderChronicle("長谷川リョー", "tl-hasegawa", "more-hasegawa", "shown-hasegawa");
+      document.querySelectorAll("[data-chron-view]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var view = b.getAttribute("data-chron-view");
+          document.querySelectorAll("[data-chron-view]").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          document.getElementById("card-takamiya").hidden = view === "hasegawa";
+          document.getElementById("card-hasegawa").hidden = view === "takamiya";
+          document.getElementById("chron-grid").classList.toggle("single", view !== "both");
+          chronTakamiya.setShowAll(view === "takamiya");
+          chronHasegawa.setShowAll(view === "hasegawa");
+        });
+      });
 
       // ---------- ontai ----------
       (function () {
         var items = DATA.ontai.slice().sort(function (a, b) { return a.ep - b.ep; });
-        var shown = 10;
+        var shown = 20;
         var list = document.getElementById("ontai-list");
         var btn = document.getElementById("more-ontai");
         function draw() {
@@ -897,12 +937,12 @@
           }).join("");
           if (items.length > shown) {
             btn.hidden = false;
-            btn.textContent = "さらに表示（残り " + (items.length - shown) + " 件）";
+            btn.textContent = "残り " + (items.length - shown) + " 件をすべて表示する";
           } else {
             btn.hidden = true;
           }
         }
-        btn.addEventListener("click", function () { shown += 10; draw(); });
+        btn.addEventListener("click", function () { shown = items.length; draw(); });
         draw();
       })();
 
@@ -941,7 +981,7 @@
       // ---------- episode index ----------
       (function () {
         var items = DATA.episodes.slice().sort(function (a, b) { return b.ep - a.ep; });
-        var shown = 24;
+        var shown = 30;
         var list = document.getElementById("index-list");
         var btn = document.getElementById("more-index");
         function draw() {
@@ -954,18 +994,18 @@
           }).join("");
           if (items.length > shown) {
             btn.hidden = false;
-            btn.textContent = "さらに表示（残り " + (items.length - shown) + " 話）";
+            btn.textContent = "残り " + (items.length - shown) + " 話をすべて表示する";
           } else {
             btn.hidden = true;
           }
         }
-        btn.addEventListener("click", function () { shown += 24; draw(); });
+        btn.addEventListener("click", function () { shown = items.length; draw(); });
         draw();
       })();
 
       // ---------- terms ----------
       (function () {
-        var shown = 30;
+        var shown = 40;
         var grid = document.getElementById("terms-grid");
         var btn = document.getElementById("more-terms");
         var input = document.getElementById("term-q");
@@ -989,13 +1029,13 @@
           }).join("");
           if (list.length > shown) {
             btn.hidden = false;
-            btn.textContent = "さらに表示（残り " + (list.length - shown) + " 語）";
+            btn.textContent = "残り " + (list.length - shown) + " 語をすべて表示する";
           } else {
             btn.hidden = true;
           }
         }
-        btn.addEventListener("click", function () { shown += 30; draw(); });
-        input.addEventListener("input", function () { shown = 30; draw(); });
+        btn.addEventListener("click", function () { shown = hits().length; draw(); });
+        input.addEventListener("input", function () { shown = 40; draw(); });
         draw();
       })();
 
