@@ -1008,7 +1008,7 @@
           var eps = gs.map(function (g) {
             return '<a href="' + esc(g.url) + '" target="_blank" rel="noopener">ep.' + g.ep + "</a>";
           }).join("／");
-          return '<article class="guest"><h3>' + esc(name) + "</h3>" +
+          return '<article class="guest"><h3>' + esc(name) + (name.endsWith("さん") ? "" : "さん") + "</h3>" +
             descs.map(function (d) { return "<p>" + esc(d) + "</p>"; }).join("") +
             '<p class="g-eps">出演：' + eps + "</p></article>";
         }).join("");
